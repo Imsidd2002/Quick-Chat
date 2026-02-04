@@ -1,0 +1,14 @@
+// to connect to our db ie MongoDB
+import mongoose from "mongoose";
+
+//function to connect to the mongodb db
+
+export const connectDB = async() =>{
+    try {
+        mongoose.connection.on('connected', () => console.log('Database Connected'))
+        await mongoose.connect(`${process.env.MONGODB_URI}/chat-app`)
+    } catch (error) {
+        console.log(error);
+        
+    }
+}
